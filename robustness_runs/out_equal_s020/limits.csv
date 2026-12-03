@@ -1,0 +1,10 @@
+experiment,isotope,t12_yr,stat,mbb_lo_computed,mbb_hi_computed,published_lo,published_hi,nme_basis,source
+KamLAND-Zen 800+400,136Xe,3.8e+26,90% C.L.,31.7,121.3,28,122,derived,"KamLAND-Zen, Phys. Rev. Lett. 135, 262501 (2025); arXiv:2406.11438"
+LEGEND-200+GERDA+MJD,76Ge,1.9e+26,90% C.L.,74.6,168.3,75,200,stated,"LEGEND, Phys. Rev. Lett. (2026), doi:10.1103/25tk-nctn"
+GERDA,76Ge,1.8e+26,90% C.L.,76.6,172.9,79,180,stated,"GERDA, Phys. Rev. Lett. 125, 252502 (2020)"
+MAJORANA,76Ge,8.3e+25,90% C.L.,112.8,254.6,113,269,stated,"MAJORANA, Phys. Rev. Lett. 130, 062501 (2023)"
+CUORE,130Te,3.5e+25,90% c.i.,91.8,250.9,70,250,derived,"CUORE, Science (2024) doi:10.1126/science.adp6474; arXiv:2511.07673"
+EXO-200,136Xe,3.4e+25,90% C.L.,106.1,405.4,93,286,stated,"EXO-200, Phys. Rev. Lett. 123, 161802 (2019)"
+AMoRE-I,100Mo,2.9e+24,90% C.L.,227.5,904.6,210,610,derived,"AMoRE-I, Phys. Rev. Lett. 127, 201801 (2021)"
+CUPID-Mo,100Mo,1.8e+24,90% c.i.,288.8,1148.2,280,490,stated,"CUPID-Mo, Eur. Phys. J. C 82, 1036 (2022)"
+NEMO-3,100Mo,1.1e+24,90% C.L.,369.5,1468.8,330,620,stated,"NEMO-3, Phys. Rev. D 87, 111101 (2013)"

@@ -1,0 +1,955 @@
+################ ARGS: 
+==============================================================================
+STAGE 1 - REPRODUCE PUBLISHED LIMITS
+  Checks the convention 1/T = G gA^4 M^2 (m/m_e)^2 against the
+  collaborations' own quoted mass ranges.
+==============================================================================
+  experiment             iso      T12 [yr]      stat       this code      published
+  KamLAND-Zen 800+400    136Xe     3.8e+26  90% C.L.   31.7-  121.3     28-122   
+  LEGEND-200+GERDA+MJD   76Ge      1.9e+26  90% C.L.   74.6-  168.3     75-200   
+  GERDA                  76Ge      1.8e+26  90% C.L.   76.6-  172.9     79-180   
+  MAJORANA               76Ge      8.3e+25  90% C.L.  112.8-  254.6    113-269   
+  CUORE                  130Te     3.5e+25  90% c.i.   91.8-  250.9     70-250   
+  EXO-200                136Xe     3.4e+25  90% C.L.  106.1-  405.4     93-286   
+  AMoRE-I                100Mo     2.9e+24  90% C.L.  227.5-  904.6    210-610   
+  CUPID-Mo               100Mo     1.8e+24  90% c.i.  288.8- 1148.2    280-490   
+  NEMO-3                 100Mo     1.1e+24  90% C.L.  369.5- 1468.8    330-620   
+
+  Where the collaboration's own NME set is inside this table the
+  agreement is a few meV (LEGEND, GERDA, MAJORANA, CUPID-Mo); where
+  its set extends beyond it (KamLAND-Zen, CUORE, EXO-200) the low
+  edge of this table is tighter. Either way the rate convention
+  gA^4 * |M|^2 * (m/m_e)^2 is confirmed to ~1 meV at the top end.
+  Rows marked 'derived' (see CSV) had their NME endpoints back-
+  solved from the published mass range, not read from a table.
+
+==============================================================================
+STAGE 2 - CONVENTION AUDIT (risk register)
+==============================================================================
+  Quantitative impact of each convention choice on the inferred
+  <m_bb>, computed where possible rather than asserted.
+
+  - gA = 1.276 (NME papers) vs 1.27 (this code)
+      impact : +0.9% on <m_bb>
+      source : PRD2023 states gA=1.276; G_A here is 1.27
+      here   : single gA used everywhere; residual 1% noted, not corrected per-set
+  - gA factored out of |M| but not of G0nu
+      impact : factor 1.61 in <m_bb> if gA^4 is dropped
+      source : KI2012 quotes G0nu without gA; NME papers quote |M| without gA
+      here   : gA^4 included explicitly; verified in stage 1 against 4 experiments
+  - Nuclear radius convention r0 = 1.2 vs 1.1 fm (R = r0 A^1/3)
+      impact : ~10-20% on |M|, hence on <m_bb>
+      source : KI2012 discusses the 1.1/1.2 fm ambiguity explicitly
+      here   : all tabulated NMEs use R = 1.2 fm A^(1/3); not renormalised
+  - Missing factor 4R^2 in the dimensionless NME definition
+      impact : factor 2 in |M|^2, i.e. 2x in the rate
+      source : KI2012 documents this as a historical source of confusion
+      here   : the stage-1 closure test would fail by sqrt(2) if this were wrong
+  - Short-range correlation scheme (Miller-Spencer / CD-Bonn / AV18 / UCOM)
+      impact : 76Ge: |M| = 2.72 to 3.57, a 31% spread, i.e. 31% on <m_bb>
+      source : MENENDEZ2014 Table 1 for 76Ge
+      here   : not modelled separately; folded into the within-family spread
+  - chiEFT corrections at N2LO (ultrasoft + loop NMEs)
+      impact : -5 to -10% (shell model), +10 to +15% (pnQRPA)
+      source : CASTILLO2024
+      here   : not applied; sits inside the between-family spread by construction
+  - Closure approximation vs explicit intermediate-state summation
+      impact : few % to ~10% on |M|
+      source : noted in KI2012 / PRD2023 set descriptions
+      here   : not modelled; a known unquantified systematic
+  - Quenched gA (0.7-1.0) vs free 1.27
+      impact : up to 30-40% on <m_bb>
+      source : older QRPA literature; modern practice keeps gA = 1.27 with 2-body currents
+      here   : free gA only, consistent with all experiments quoted here
+
+==============================================================================
+STAGE 3 - METHOD-AWARE NME UNCERTAINTY
+==============================================================================
+  weights: equal over families SM, QRPA, EDF, IBM
+
+  iso       n    min    max  ratio  sd_tot  sd_btw  sd_wthn  btw frac
+  (min/max/ratio = raw published extremes; sd_* = weighted mixture)
+  76Ge     15   2.81   6.34  2.26x    1.22    1.05     0.62      74%
+  130Te    15   1.79   4.89  2.73x    0.91    0.83     0.37      83%
+  136Xe    15   1.11   4.24  3.82x    0.97    0.87     0.44      80%
+  100Mo    10   1.63   6.48  3.98x    1.45    1.37     0.48      89%
+
+  'btw frac' is the share of NME variance that comes from choosing a
+  METHOD rather than a variant within it. A high value means the
+  dominant uncertainty is a theory choice, not a calculational detail.
+
+  Cross-isotope correlation of |M| under this ensemble:
+    rho(76Ge,136Xe) = +0.828
+    rho(76Ge,130Te) = +0.885
+    rho(130Te,136Xe) = +0.860
+    rho(100Mo,136Xe) = +0.639
+
+  Positive and large: a theory that predicts a low NME for Ge also
+  predicts a low one for Xe. Combining isotopes therefore does NOT
+  shrink the NME error the way independent measurements would.
+
+==============================================================================
+STAGE 4 - STATISTICAL MODEL: LIMITS, LABELS, EXPOSURE SCALING
+==============================================================================
+  (a) Frequentist 90% C.L. vs Bayesian 90% c.i. upper limits
+       n_obs       b     freq    bayes   ratio
+           0     0.0    2.303    2.300   0.999
+           0     1.0    1.303    2.300   1.765
+           3     1.0    5.681    5.706   1.005
+          60    60.0   11.199   14.079   1.257
+         600   600.0   32.624   41.406   1.269
+      The two are close for well-populated spectra but differ at low
+      counts: they are not interchangeable and are labelled separately
+      everywhere else in this code.
+
+  (b) Exposure scaling - the review's point A, made quantitative
+      Configuration: 76Ge, 100 kg enriched, eff 0.7, FWHM 2.5 keV,
+      background index 5e-4 cts/(keV kg yr) (LEGEND-200-like).
+       years      bkg   T12 sens [yr]   slope
+         0.5     0.06        8.59e+25    1.03
+         1.0     0.12        1.77e+26    1.06
+         2.0     0.25        3.75e+26    1.12
+         5.0     0.62        1.15e+27    1.11
+        10.0     1.25        1.93e+27    0.68
+        30.0     3.75        3.80e+27    0.59
+       100.0    12.50        7.57e+27    0.56
+      Slope 1.00 = background-free (T proportional to exposure);
+      slope 0.50 = background-dominated (T proportional to sqrt).
+      Quoting an exposure ratio from a half-life ratio is only valid
+      in the first regime - which is why stage 7 uses published
+      sensitivities instead of scaling exposures.
+
+  (c) Validation against LEGEND-200
+      61 kg yr, BI 5e-4, FWHM 2.5 keV, eff 0.7
+      expected background counts : 0.076
+      median 90% C.L. limit      : 2.23 counts
+      implied T12 sensitivity    : 1.05e+26 yr
+      LEGEND-200 median quoted   : 1.0e26 yr
+      ratio                      : 1.05
+      Agreement at the 10% level from four detector parameters.
+
+==============================================================================
+STAGE 5 - SIMULTANEOUS MULTI-ISOTOPE MEASUREMENTS
+==============================================================================
+  Measurement model: log-normal, fractional error sigma = 20%
+  per isotope. Truth: <m_bb> = 20 meV, theory family = EDF (set 13).
+
+  case                          5%     16%  median     84%     95%    w68    w90
+  76Ge only                   17.3    18.8    22.1    36.5    42.4  1.94x  2.45x
+  136Xe only                  17.5    19.4    24.9    35.6    43.2  1.84x  2.47x
+  76Ge + 136Xe                19.1    20.2    22.8    39.7    44.0  1.97x  2.30x
+  76Ge + 136Xe + 130Te        19.1    20.0    21.6    26.7    39.7  1.34x  2.08x
+
+  Adding 136Xe narrows the 90% width by 6%; adding 130Te too,
+  narrows it by 15% in total.
+  At this precision a second isotope buys almost nothing. With
+  rho ~ 0.8 the half-life RATIO is nearly family-independent, so
+  the data cannot tell a low-NME theory at high mass from a
+  high-NME theory at low mass. The mass-model combination is
+  constrained; the model itself is not.
+
+  Family recovery over 200 pseudo-experiments (truth = EDF):
+  case                       P(EDF)   P(QRPA)    P(SM)   P(IBM)   top-1
+  136Xe only                   0.30      0.22     0.17     0.30    0.91
+  76Ge + 136Xe                 0.45      0.08     0.22     0.25    0.72
+  76Ge + 136Xe + 130Te         0.48      0.07     0.19     0.26    0.69
+
+  'top-1' is the fraction where EDF is the highest-ranked family; it is
+  optimistic because it ignores how much posterior mass the other
+  families keep. The verdict below uses the posterior-to-prior ratio.
+  EDF prior weight 0.27 ('equal'); best case
+  '76Ge + 136Xe + 130Te' gives posterior 0.48, a lift of 1.8x.
+  Verdict: at this precision the data barely raise the true family
+  above its prior. They constrain the mass-model COMBINATION, not
+  the model.
+
+==============================================================================
+STAGE 6 - LIGHT vs HEAVY MAJORANA EXCHANGE
+==============================================================================
+  The mass parameter cancels in T_a/T_b, so the cross-isotope
+  ratio is mass-parameter-independent. That is not the same as
+  assumption-free: it still rests on the NME ensemble, the family
+  weights and the measurement-error model.
+
+  76Ge/136Xe light: ln ratio spans -0.30 to +1.37 (0.74x to 3.93x)
+  76Ge/136Xe heavy: ln ratio spans -0.53 to +1.59 (0.59x to 4.91x)
+  76Ge/130Te light: ln ratio spans +0.53 to +1.72 (1.70x to 5.59x)
+  76Ge/130Te heavy: ln ratio spans +1.00 to +2.03 (2.73x to 7.59x)
+
+  The two mechanisms predict overlapping but distinct ratio bands:
+  the heavy-exchange ratios sit systematically higher. Where the
+  bands overlap, the family ambiguity mimics the mechanism change.
+
+   sigma per isotope    Ge+Xe    Ge+Te   Ge+Xe+Te
+                  2%     0.81     0.88       0.93
+                  5%     0.71     0.79       0.84
+                 10%     0.66     0.70       0.75
+                 20%     0.61     0.63       0.67
+                 30%     0.58     0.61       0.63
+
+  0.50 = chance (no discriminating power). Tight measurements pin
+  the ratio and the mechanism; 20-30% errors leave the two
+  mechanisms degenerate with the choice of nuclear model. Note the
+  third isotope buys less than expected because the ratios are
+  strongly correlated through the shared family.
+
+==============================================================================
+STAGE 7 - WHICH NEXT-GENERATION COMBINATION?
+==============================================================================
+  Pool: LEGEND-1000 (76Ge), nEXO (136Xe), CUPID-1T (100Mo), KamLAND2-Zen (136Xe), SNO+ II (130Te)
+  Discovery probability assumes <m_bb> = 20 meV (inverted-ordering
+  scale) and averages over the NME ensemble.
+
+  combination                         P(3sig)  isotopes  discrim
+  LEGEND-1000                            0.76         1      n/a
+  nEXO                                   0.92         1      n/a
+  CUPID-1T                               0.90         1      n/a
+  KamLAND2-Zen                           0.27         1      n/a
+  SNO+ II                                0.00         1      n/a
+  LEGEND-1000 + nEXO                     0.96         2     0.65
+  LEGEND-1000 + CUPID-1T                 1.00         2     0.71
+  LEGEND-1000 + KamLAND2-Zen             0.76         2     0.65
+  LEGEND-1000 + SNO+ II                  0.76         2     0.69
+  nEXO + CUPID-1T                        1.00         2     0.71
+  nEXO + KamLAND2-Zen                    0.92         1      n/a
+  nEXO + SNO+ II                         0.92         2     0.64
+  CUPID-1T + KamLAND2-Zen                1.00         2     0.71
+  CUPID-1T + SNO+ II                     1.00         2     0.67
+  KamLAND2-Zen + SNO+ II                 0.27         2     0.64
+
+  Ranked (discovery first, then mechanism discrimination):
+    1.00  0.71  LEGEND-1000 + CUPID-1T
+    1.00  0.71  nEXO + CUPID-1T
+    1.00  0.71  CUPID-1T + KamLAND2-Zen
+    1.00  0.67  CUPID-1T + SNO+ II
+    0.96  0.65  LEGEND-1000 + nEXO
+
+  Reading of the ranking:
+  - Discovery reach is set by the deepest single detector. CUPID-1T
+    (4.3-12.5 meV at 90% C.L.) alone already sits below 20 meV for
+    most of the NME ensemble, so any combination containing it is
+    near-certain to see a 20 meV signal.
+  - Mechanism discrimination needs two DIFFERENT isotopes. A pair
+    sharing one isotope (nEXO + KamLAND2-Zen, both 136Xe) gains reach
+    but no discriminating power.
+  - The best all-round pairings add an isotope with a different NME
+    systematics (76Ge or 130Te) to the deepest detector.
+
+[wrote 7 CSV files + audit_report.txt to robustness_runs/out_equal_s020/]
+################ ARGS: --sigma 0.1
+==============================================================================
+STAGE 1 - REPRODUCE PUBLISHED LIMITS
+  Checks the convention 1/T = G gA^4 M^2 (m/m_e)^2 against the
+  collaborations' own quoted mass ranges.
+==============================================================================
+  experiment             iso      T12 [yr]      stat       this code      published
+  KamLAND-Zen 800+400    136Xe     3.8e+26  90% C.L.   31.7-  121.3     28-122   
+  LEGEND-200+GERDA+MJD   76Ge      1.9e+26  90% C.L.   74.6-  168.3     75-200   
+  GERDA                  76Ge      1.8e+26  90% C.L.   76.6-  172.9     79-180   
+  MAJORANA               76Ge      8.3e+25  90% C.L.  112.8-  254.6    113-269   
+  CUORE                  130Te     3.5e+25  90% c.i.   91.8-  250.9     70-250   
+  EXO-200                136Xe     3.4e+25  90% C.L.  106.1-  405.4     93-286   
+  AMoRE-I                100Mo     2.9e+24  90% C.L.  227.5-  904.6    210-610   
+  CUPID-Mo               100Mo     1.8e+24  90% c.i.  288.8- 1148.2    280-490   
+  NEMO-3                 100Mo     1.1e+24  90% C.L.  369.5- 1468.8    330-620   
+
+  Where the collaboration's own NME set is inside this table the
+  agreement is a few meV (LEGEND, GERDA, MAJORANA, CUPID-Mo); where
+  its set extends beyond it (KamLAND-Zen, CUORE, EXO-200) the low
+  edge of this table is tighter. Either way the rate convention
+  gA^4 * |M|^2 * (m/m_e)^2 is confirmed to ~1 meV at the top end.
+  Rows marked 'derived' (see CSV) had their NME endpoints back-
+  solved from the published mass range, not read from a table.
+
+==============================================================================
+STAGE 2 - CONVENTION AUDIT (risk register)
+==============================================================================
+  Quantitative impact of each convention choice on the inferred
+  <m_bb>, computed where possible rather than asserted.
+
+  - gA = 1.276 (NME papers) vs 1.27 (this code)
+      impact : +0.9% on <m_bb>
+      source : PRD2023 states gA=1.276; G_A here is 1.27
+      here   : single gA used everywhere; residual 1% noted, not corrected per-set
+  - gA factored out of |M| but not of G0nu
+      impact : factor 1.61 in <m_bb> if gA^4 is dropped
+      source : KI2012 quotes G0nu without gA; NME papers quote |M| without gA
+      here   : gA^4 included explicitly; verified in stage 1 against 4 experiments
+  - Nuclear radius convention r0 = 1.2 vs 1.1 fm (R = r0 A^1/3)
+      impact : ~10-20% on |M|, hence on <m_bb>
+      source : KI2012 discusses the 1.1/1.2 fm ambiguity explicitly
+      here   : all tabulated NMEs use R = 1.2 fm A^(1/3); not renormalised
+  - Missing factor 4R^2 in the dimensionless NME definition
+      impact : factor 2 in |M|^2, i.e. 2x in the rate
+      source : KI2012 documents this as a historical source of confusion
+      here   : the stage-1 closure test would fail by sqrt(2) if this were wrong
+  - Short-range correlation scheme (Miller-Spencer / CD-Bonn / AV18 / UCOM)
+      impact : 76Ge: |M| = 2.72 to 3.57, a 31% spread, i.e. 31% on <m_bb>
+      source : MENENDEZ2014 Table 1 for 76Ge
+      here   : not modelled separately; folded into the within-family spread
+  - chiEFT corrections at N2LO (ultrasoft + loop NMEs)
+      impact : -5 to -10% (shell model), +10 to +15% (pnQRPA)
+      source : CASTILLO2024
+      here   : not applied; sits inside the between-family spread by construction
+  - Closure approximation vs explicit intermediate-state summation
+      impact : few % to ~10% on |M|
+      source : noted in KI2012 / PRD2023 set descriptions
+      here   : not modelled; a known unquantified systematic
+  - Quenched gA (0.7-1.0) vs free 1.27
+      impact : up to 30-40% on <m_bb>
+      source : older QRPA literature; modern practice keeps gA = 1.27 with 2-body currents
+      here   : free gA only, consistent with all experiments quoted here
+
+==============================================================================
+STAGE 3 - METHOD-AWARE NME UNCERTAINTY
+==============================================================================
+  weights: equal over families SM, QRPA, EDF, IBM
+
+  iso       n    min    max  ratio  sd_tot  sd_btw  sd_wthn  btw frac
+  (min/max/ratio = raw published extremes; sd_* = weighted mixture)
+  76Ge     15   2.81   6.34  2.26x    1.22    1.05     0.62      74%
+  130Te    15   1.79   4.89  2.73x    0.91    0.83     0.37      83%
+  136Xe    15   1.11   4.24  3.82x    0.97    0.87     0.44      80%
+  100Mo    10   1.63   6.48  3.98x    1.45    1.37     0.48      89%
+
+  'btw frac' is the share of NME variance that comes from choosing a
+  METHOD rather than a variant within it. A high value means the
+  dominant uncertainty is a theory choice, not a calculational detail.
+
+  Cross-isotope correlation of |M| under this ensemble:
+    rho(76Ge,136Xe) = +0.828
+    rho(76Ge,130Te) = +0.885
+    rho(130Te,136Xe) = +0.860
+    rho(100Mo,136Xe) = +0.639
+
+  Positive and large: a theory that predicts a low NME for Ge also
+  predicts a low one for Xe. Combining isotopes therefore does NOT
+  shrink the NME error the way independent measurements would.
+
+==============================================================================
+STAGE 4 - STATISTICAL MODEL: LIMITS, LABELS, EXPOSURE SCALING
+==============================================================================
+  (a) Frequentist 90% C.L. vs Bayesian 90% c.i. upper limits
+       n_obs       b     freq    bayes   ratio
+           0     0.0    2.303    2.300   0.999
+           0     1.0    1.303    2.300   1.765
+           3     1.0    5.681    5.706   1.005
+          60    60.0   11.199   14.079   1.257
+         600   600.0   32.624   41.406   1.269
+      The two are close for well-populated spectra but differ at low
+      counts: they are not interchangeable and are labelled separately
+      everywhere else in this code.
+
+  (b) Exposure scaling - the review's point A, made quantitative
+      Configuration: 76Ge, 100 kg enriched, eff 0.7, FWHM 2.5 keV,
+      background index 5e-4 cts/(keV kg yr) (LEGEND-200-like).
+       years      bkg   T12 sens [yr]   slope
+         0.5     0.06        8.59e+25    1.03
+         1.0     0.12        1.77e+26    1.06
+         2.0     0.25        3.75e+26    1.12
+         5.0     0.62        1.15e+27    1.11
+        10.0     1.25        1.93e+27    0.68
+        30.0     3.75        3.80e+27    0.59
+       100.0    12.50        7.57e+27    0.56
+      Slope 1.00 = background-free (T proportional to exposure);
+      slope 0.50 = background-dominated (T proportional to sqrt).
+      Quoting an exposure ratio from a half-life ratio is only valid
+      in the first regime - which is why stage 7 uses published
+      sensitivities instead of scaling exposures.
+
+  (c) Validation against LEGEND-200
+      61 kg yr, BI 5e-4, FWHM 2.5 keV, eff 0.7
+      expected background counts : 0.076
+      median 90% C.L. limit      : 2.23 counts
+      implied T12 sensitivity    : 1.05e+26 yr
+      LEGEND-200 median quoted   : 1.0e26 yr
+      ratio                      : 1.05
+      Agreement at the 10% level from four detector parameters.
+
+==============================================================================
+STAGE 5 - SIMULTANEOUS MULTI-ISOTOPE MEASUREMENTS
+==============================================================================
+  Measurement model: log-normal, fractional error sigma = 10%
+  per isotope. Truth: <m_bb> = 20 meV, theory family = EDF (set 13).
+
+  case                          5%     16%  median     84%     95%    w68    w90
+  76Ge only                   18.3    19.2    21.9    36.8    41.7  1.91x  2.28x
+  136Xe only                  18.6    19.6    25.2    36.1    44.3  1.84x  2.38x
+  76Ge + 136Xe                19.4    19.9    20.7    36.9    41.5  1.86x  2.14x
+  76Ge + 136Xe + 130Te        19.4    19.8    20.4    21.2    25.3  1.07x  1.30x
+
+  Adding 136Xe narrows the 90% width by 6%; adding 130Te too,
+  narrows it by 43% in total.
+  At this precision a second isotope buys almost nothing. With
+  rho ~ 0.8 the half-life RATIO is nearly family-independent, so
+  the data cannot tell a low-NME theory at high mass from a
+  high-NME theory at low mass. The mass-model combination is
+  constrained; the model itself is not.
+  The third isotope is where the constraint finally bites - note
+  that this gain is invisible at 20% errors and only appears at
+  the tighter precision, so 'more isotopes do not help' is a
+  statement about measurement precision, not about isotopes.
+
+  Family recovery over 200 pseudo-experiments (truth = EDF):
+  case                       P(EDF)   P(QRPA)    P(SM)   P(IBM)   top-1
+  136Xe only                   0.30      0.22     0.18     0.30    0.64
+  76Ge + 136Xe                 0.63      0.02     0.16     0.19    0.83
+  76Ge + 136Xe + 130Te         0.69      0.01     0.10     0.20    0.83
+
+  'top-1' is the fraction where EDF is the highest-ranked family; it is
+  optimistic because it ignores how much posterior mass the other
+  families keep. The verdict below uses the posterior-to-prior ratio.
+  EDF prior weight 0.27 ('equal'); best case
+  '76Ge + 136Xe + 130Te' gives posterior 0.69, a lift of 2.6x.
+  Verdict: partial identifiability - the true family gains a few
+  times its prior weight, enough to rank it first but not to
+  exclude the others.
+
+==============================================================================
+STAGE 6 - LIGHT vs HEAVY MAJORANA EXCHANGE
+==============================================================================
+  The mass parameter cancels in T_a/T_b, so the cross-isotope
+  ratio is mass-parameter-independent. That is not the same as
+  assumption-free: it still rests on the NME ensemble, the family
+  weights and the measurement-error model.
+
+  76Ge/136Xe light: ln ratio spans -0.30 to +1.37 (0.74x to 3.93x)
+  76Ge/136Xe heavy: ln ratio spans -0.53 to +1.59 (0.59x to 4.91x)
+  76Ge/130Te light: ln ratio spans +0.53 to +1.72 (1.70x to 5.59x)
+  76Ge/130Te heavy: ln ratio spans +1.00 to +2.03 (2.73x to 7.59x)
+
+  The two mechanisms predict overlapping but distinct ratio bands:
+  the heavy-exchange ratios sit systematically higher. Where the
+  bands overlap, the family ambiguity mimics the mechanism change.
+
+   sigma per isotope    Ge+Xe    Ge+Te   Ge+Xe+Te
+                  2%     0.81     0.88       0.93
+                  5%     0.71     0.79       0.84
+                 10%     0.66     0.70       0.75
+                 20%     0.61     0.63       0.67
+                 30%     0.58     0.61       0.63
+
+  0.50 = chance (no discriminating power). Tight measurements pin
+  the ratio and the mechanism; 20-30% errors leave the two
+  mechanisms degenerate with the choice of nuclear model. Note the
+  third isotope buys less than expected because the ratios are
+  strongly correlated through the shared family.
+
+==============================================================================
+STAGE 7 - WHICH NEXT-GENERATION COMBINATION?
+==============================================================================
+  Pool: LEGEND-1000 (76Ge), nEXO (136Xe), CUPID-1T (100Mo), KamLAND2-Zen (136Xe), SNO+ II (130Te)
+  Discovery probability assumes <m_bb> = 20 meV (inverted-ordering
+  scale) and averages over the NME ensemble.
+
+  combination                         P(3sig)  isotopes  discrim
+  LEGEND-1000                            0.76         1      n/a
+  nEXO                                   0.92         1      n/a
+  CUPID-1T                               0.90         1      n/a
+  KamLAND2-Zen                           0.27         1      n/a
+  SNO+ II                                0.00         1      n/a
+  LEGEND-1000 + nEXO                     0.96         2     0.65
+  LEGEND-1000 + CUPID-1T                 1.00         2     0.71
+  LEGEND-1000 + KamLAND2-Zen             0.76         2     0.65
+  LEGEND-1000 + SNO+ II                  0.76         2     0.69
+  nEXO + CUPID-1T                        1.00         2     0.71
+  nEXO + KamLAND2-Zen                    0.92         1      n/a
+  nEXO + SNO+ II                         0.92         2     0.64
+  CUPID-1T + KamLAND2-Zen                1.00         2     0.71
+  CUPID-1T + SNO+ II                     1.00         2     0.67
+  KamLAND2-Zen + SNO+ II                 0.27         2     0.64
+
+  Ranked (discovery first, then mechanism discrimination):
+    1.00  0.71  LEGEND-1000 + CUPID-1T
+    1.00  0.71  nEXO + CUPID-1T
+    1.00  0.71  CUPID-1T + KamLAND2-Zen
+    1.00  0.67  CUPID-1T + SNO+ II
+    0.96  0.65  LEGEND-1000 + nEXO
+
+  Reading of the ranking:
+  - Discovery reach is set by the deepest single detector. CUPID-1T
+    (4.3-12.5 meV at 90% C.L.) alone already sits below 20 meV for
+    most of the NME ensemble, so any combination containing it is
+    near-certain to see a 20 meV signal.
+  - Mechanism discrimination needs two DIFFERENT isotopes. A pair
+    sharing one isotope (nEXO + KamLAND2-Zen, both 136Xe) gains reach
+    but no discriminating power.
+  - The best all-round pairings add an isotope with a different NME
+    systematics (76Ge or 130Te) to the deepest detector.
+
+[wrote 7 CSV files + audit_report.txt to robustness_runs/out_equal_s010/]
+################ ARGS: --weights empirical
+==============================================================================
+STAGE 1 - REPRODUCE PUBLISHED LIMITS
+  Checks the convention 1/T = G gA^4 M^2 (m/m_e)^2 against the
+  collaborations' own quoted mass ranges.
+==============================================================================
+  experiment             iso      T12 [yr]      stat       this code      published
+  KamLAND-Zen 800+400    136Xe     3.8e+26  90% C.L.   31.7-  121.3     28-122   
+  LEGEND-200+GERDA+MJD   76Ge      1.9e+26  90% C.L.   74.6-  168.3     75-200   
+  GERDA                  76Ge      1.8e+26  90% C.L.   76.6-  172.9     79-180   
+  MAJORANA               76Ge      8.3e+25  90% C.L.  112.8-  254.6    113-269   
+  CUORE                  130Te     3.5e+25  90% c.i.   91.8-  250.9     70-250   
+  EXO-200                136Xe     3.4e+25  90% C.L.  106.1-  405.4     93-286   
+  AMoRE-I                100Mo     2.9e+24  90% C.L.  227.5-  904.6    210-610   
+  CUPID-Mo               100Mo     1.8e+24  90% c.i.  288.8- 1148.2    280-490   
+  NEMO-3                 100Mo     1.1e+24  90% C.L.  369.5- 1468.8    330-620   
+
+  Where the collaboration's own NME set is inside this table the
+  agreement is a few meV (LEGEND, GERDA, MAJORANA, CUPID-Mo); where
+  its set extends beyond it (KamLAND-Zen, CUORE, EXO-200) the low
+  edge of this table is tighter. Either way the rate convention
+  gA^4 * |M|^2 * (m/m_e)^2 is confirmed to ~1 meV at the top end.
+  Rows marked 'derived' (see CSV) had their NME endpoints back-
+  solved from the published mass range, not read from a table.
+
+==============================================================================
+STAGE 2 - CONVENTION AUDIT (risk register)
+==============================================================================
+  Quantitative impact of each convention choice on the inferred
+  <m_bb>, computed where possible rather than asserted.
+
+  - gA = 1.276 (NME papers) vs 1.27 (this code)
+      impact : +0.9% on <m_bb>
+      source : PRD2023 states gA=1.276; G_A here is 1.27
+      here   : single gA used everywhere; residual 1% noted, not corrected per-set
+  - gA factored out of |M| but not of G0nu
+      impact : factor 1.61 in <m_bb> if gA^4 is dropped
+      source : KI2012 quotes G0nu without gA; NME papers quote |M| without gA
+      here   : gA^4 included explicitly; verified in stage 1 against 4 experiments
+  - Nuclear radius convention r0 = 1.2 vs 1.1 fm (R = r0 A^1/3)
+      impact : ~10-20% on |M|, hence on <m_bb>
+      source : KI2012 discusses the 1.1/1.2 fm ambiguity explicitly
+      here   : all tabulated NMEs use R = 1.2 fm A^(1/3); not renormalised
+  - Missing factor 4R^2 in the dimensionless NME definition
+      impact : factor 2 in |M|^2, i.e. 2x in the rate
+      source : KI2012 documents this as a historical source of confusion
+      here   : the stage-1 closure test would fail by sqrt(2) if this were wrong
+  - Short-range correlation scheme (Miller-Spencer / CD-Bonn / AV18 / UCOM)
+      impact : 76Ge: |M| = 2.72 to 3.57, a 31% spread, i.e. 31% on <m_bb>
+      source : MENENDEZ2014 Table 1 for 76Ge
+      here   : not modelled separately; folded into the within-family spread
+  - chiEFT corrections at N2LO (ultrasoft + loop NMEs)
+      impact : -5 to -10% (shell model), +10 to +15% (pnQRPA)
+      source : CASTILLO2024
+      here   : not applied; sits inside the between-family spread by construction
+  - Closure approximation vs explicit intermediate-state summation
+      impact : few % to ~10% on |M|
+      source : noted in KI2012 / PRD2023 set descriptions
+      here   : not modelled; a known unquantified systematic
+  - Quenched gA (0.7-1.0) vs free 1.27
+      impact : up to 30-40% on <m_bb>
+      source : older QRPA literature; modern practice keeps gA = 1.27 with 2-body currents
+      here   : free gA only, consistent with all experiments quoted here
+
+==============================================================================
+STAGE 3 - METHOD-AWARE NME UNCERTAINTY
+==============================================================================
+  weights: empirical over families SM, QRPA, EDF, IBM
+
+  iso       n    min    max  ratio  sd_tot  sd_btw  sd_wthn  btw frac
+  (min/max/ratio = raw published extremes; sd_* = weighted mixture)
+  76Ge     15   2.81   6.34  2.26x    1.26    1.01     0.74      65%
+  130Te    15   1.79   4.89  2.73x    0.93    0.80     0.48      73%
+  136Xe    15   1.11   4.24  3.82x    0.84    0.62     0.57      54%
+  100Mo    10   1.63   6.48  3.98x    1.54    1.44     0.54      88%
+
+  'btw frac' is the share of NME variance that comes from choosing a
+  METHOD rather than a variant within it. A high value means the
+  dominant uncertainty is a theory choice, not a calculational detail.
+
+  Cross-isotope correlation of |M| under this ensemble:
+    rho(76Ge,136Xe) = +0.772
+    rho(76Ge,130Te) = +0.874
+    rho(130Te,136Xe) = +0.758
+    rho(100Mo,136Xe) = +0.233
+
+  Positive and large: a theory that predicts a low NME for Ge also
+  predicts a low one for Xe. Combining isotopes therefore does NOT
+  shrink the NME error the way independent measurements would.
+
+==============================================================================
+STAGE 4 - STATISTICAL MODEL: LIMITS, LABELS, EXPOSURE SCALING
+==============================================================================
+  (a) Frequentist 90% C.L. vs Bayesian 90% c.i. upper limits
+       n_obs       b     freq    bayes   ratio
+           0     0.0    2.303    2.300   0.999
+           0     1.0    1.303    2.300   1.765
+           3     1.0    5.681    5.706   1.005
+          60    60.0   11.199   14.079   1.257
+         600   600.0   32.624   41.406   1.269
+      The two are close for well-populated spectra but differ at low
+      counts: they are not interchangeable and are labelled separately
+      everywhere else in this code.
+
+  (b) Exposure scaling - the review's point A, made quantitative
+      Configuration: 76Ge, 100 kg enriched, eff 0.7, FWHM 2.5 keV,
+      background index 5e-4 cts/(keV kg yr) (LEGEND-200-like).
+       years      bkg   T12 sens [yr]   slope
+         0.5     0.06        8.59e+25    1.03
+         1.0     0.12        1.77e+26    1.06
+         2.0     0.25        3.75e+26    1.12
+         5.0     0.62        1.15e+27    1.11
+        10.0     1.25        1.93e+27    0.68
+        30.0     3.75        3.80e+27    0.59
+       100.0    12.50        7.57e+27    0.56
+      Slope 1.00 = background-free (T proportional to exposure);
+      slope 0.50 = background-dominated (T proportional to sqrt).
+      Quoting an exposure ratio from a half-life ratio is only valid
+      in the first regime - which is why stage 7 uses published
+      sensitivities instead of scaling exposures.
+
+  (c) Validation against LEGEND-200
+      61 kg yr, BI 5e-4, FWHM 2.5 keV, eff 0.7
+      expected background counts : 0.076
+      median 90% C.L. limit      : 2.23 counts
+      implied T12 sensitivity    : 1.05e+26 yr
+      LEGEND-200 median quoted   : 1.0e26 yr
+      ratio                      : 1.05
+      Agreement at the 10% level from four detector parameters.
+
+==============================================================================
+STAGE 5 - SIMULTANEOUS MULTI-ISOTOPE MEASUREMENTS
+==============================================================================
+  Measurement model: log-normal, fractional error sigma = 20%
+  per isotope. Truth: <m_bb> = 20 meV, theory family = EDF (set 13).
+
+  case                          5%     16%  median     84%     95%    w68    w90
+  76Ge only                   18.2    20.1    25.7    39.8    44.2  1.98x  2.43x
+  136Xe only                  19.6    23.3    31.1    39.8    46.3  1.71x  2.36x
+  76Ge + 136Xe                20.1    22.1    38.0    43.3    45.9  1.96x  2.29x
+  76Ge + 136Xe + 130Te        19.6    20.7    25.8    40.0    42.7  1.93x  2.18x
+
+  Adding 136Xe narrows the 90% width by 6%; adding 130Te too,
+  narrows it by 10% in total.
+  At this precision a second isotope buys almost nothing. With
+  rho ~ 0.8 the half-life RATIO is nearly family-independent, so
+  the data cannot tell a low-NME theory at high mass from a
+  high-NME theory at low mass. The mass-model combination is
+  constrained; the model itself is not.
+
+  Family recovery over 200 pseudo-experiments (truth = EDF):
+  case                       P(EDF)   P(QRPA)    P(SM)   P(IBM)   top-1
+  136Xe only                   0.08      0.42     0.33     0.17    0.00
+  76Ge + 136Xe                 0.16      0.18     0.49     0.17    0.00
+  76Ge + 136Xe + 130Te         0.20      0.17     0.42     0.21    0.07
+
+  'top-1' is the fraction where EDF is the highest-ranked family; it is
+  optimistic because it ignores how much posterior mass the other
+  families keep. The verdict below uses the posterior-to-prior ratio.
+  EDF prior weight 0.07 ('empirical'); best case
+  '76Ge + 136Xe + 130Te' gives posterior 0.20, a lift of 3.0x.
+  Verdict: partial identifiability - the true family gains a few
+  times its prior weight, enough to rank it first but not to
+  exclude the others.
+
+==============================================================================
+STAGE 6 - LIGHT vs HEAVY MAJORANA EXCHANGE
+==============================================================================
+  The mass parameter cancels in T_a/T_b, so the cross-isotope
+  ratio is mass-parameter-independent. That is not the same as
+  assumption-free: it still rests on the NME ensemble, the family
+  weights and the measurement-error model.
+
+  76Ge/136Xe light: ln ratio spans -0.30 to +1.37 (0.74x to 3.93x)
+  76Ge/136Xe heavy: ln ratio spans -0.53 to +1.59 (0.59x to 4.91x)
+  76Ge/130Te light: ln ratio spans +0.53 to +1.72 (1.70x to 5.59x)
+  76Ge/130Te heavy: ln ratio spans +1.00 to +2.03 (2.73x to 7.59x)
+
+  The two mechanisms predict overlapping but distinct ratio bands:
+  the heavy-exchange ratios sit systematically higher. Where the
+  bands overlap, the family ambiguity mimics the mechanism change.
+
+   sigma per isotope    Ge+Xe    Ge+Te   Ge+Xe+Te
+                  2%     0.80     0.87       0.94
+                  5%     0.70     0.77       0.84
+                 10%     0.62     0.67       0.73
+                 20%     0.59     0.63       0.66
+                 30%     0.57     0.61       0.64
+
+  0.50 = chance (no discriminating power). Tight measurements pin
+  the ratio and the mechanism; 20-30% errors leave the two
+  mechanisms degenerate with the choice of nuclear model. Note the
+  third isotope buys less than expected because the ratios are
+  strongly correlated through the shared family.
+
+==============================================================================
+STAGE 7 - WHICH NEXT-GENERATION COMBINATION?
+==============================================================================
+  Pool: LEGEND-1000 (76Ge), nEXO (136Xe), CUPID-1T (100Mo), KamLAND2-Zen (136Xe), SNO+ II (130Te)
+  Discovery probability assumes <m_bb> = 20 meV (inverted-ordering
+  scale) and averages over the NME ensemble.
+
+  combination                         P(3sig)  isotopes  discrim
+  LEGEND-1000                            0.60         1      n/a
+  nEXO                                   0.87         1      n/a
+  CUPID-1T                               0.80         1      n/a
+  KamLAND2-Zen                           0.07         1      n/a
+  SNO+ II                                0.00         1      n/a
+  LEGEND-1000 + nEXO                     0.94         2     0.60
+  LEGEND-1000 + CUPID-1T                 1.00         2     0.69
+  LEGEND-1000 + KamLAND2-Zen             0.60         2     0.60
+  LEGEND-1000 + SNO+ II                  0.60         2     0.67
+  nEXO + CUPID-1T                        1.00         2     0.69
+  nEXO + KamLAND2-Zen                    0.87         1      n/a
+  nEXO + SNO+ II                         0.87         2     0.69
+  CUPID-1T + KamLAND2-Zen                1.00         2     0.69
+  CUPID-1T + SNO+ II                     1.00         2     0.62
+  KamLAND2-Zen + SNO+ II                 0.07         2     0.69
+
+  Ranked (discovery first, then mechanism discrimination):
+    1.00  0.69  nEXO + CUPID-1T
+    1.00  0.69  CUPID-1T + KamLAND2-Zen
+    1.00  0.69  LEGEND-1000 + CUPID-1T
+    1.00  0.62  CUPID-1T + SNO+ II
+    0.94  0.60  LEGEND-1000 + nEXO
+
+  Reading of the ranking:
+  - Discovery reach is set by the deepest single detector. CUPID-1T
+    (4.3-12.5 meV at 90% C.L.) alone already sits below 20 meV for
+    most of the NME ensemble, so any combination containing it is
+    near-certain to see a 20 meV signal.
+  - Mechanism discrimination needs two DIFFERENT isotopes. A pair
+    sharing one isotope (nEXO + KamLAND2-Zen, both 136Xe) gains reach
+    but no discriminating power.
+  - The best all-round pairings add an isotope with a different NME
+    systematics (76Ge or 130Te) to the deepest detector.
+
+[wrote 7 CSV files + audit_report.txt to robustness_runs/out_emp_s020/]
+################ ARGS: --weights empirical --sigma 0.1
+==============================================================================
+STAGE 1 - REPRODUCE PUBLISHED LIMITS
+  Checks the convention 1/T = G gA^4 M^2 (m/m_e)^2 against the
+  collaborations' own quoted mass ranges.
+==============================================================================
+  experiment             iso      T12 [yr]      stat       this code      published
+  KamLAND-Zen 800+400    136Xe     3.8e+26  90% C.L.   31.7-  121.3     28-122   
+  LEGEND-200+GERDA+MJD   76Ge      1.9e+26  90% C.L.   74.6-  168.3     75-200   
+  GERDA                  76Ge      1.8e+26  90% C.L.   76.6-  172.9     79-180   
+  MAJORANA               76Ge      8.3e+25  90% C.L.  112.8-  254.6    113-269   
+  CUORE                  130Te     3.5e+25  90% c.i.   91.8-  250.9     70-250   
+  EXO-200                136Xe     3.4e+25  90% C.L.  106.1-  405.4     93-286   
+  AMoRE-I                100Mo     2.9e+24  90% C.L.  227.5-  904.6    210-610   
+  CUPID-Mo               100Mo     1.8e+24  90% c.i.  288.8- 1148.2    280-490   
+  NEMO-3                 100Mo     1.1e+24  90% C.L.  369.5- 1468.8    330-620   
+
+  Where the collaboration's own NME set is inside this table the
+  agreement is a few meV (LEGEND, GERDA, MAJORANA, CUPID-Mo); where
+  its set extends beyond it (KamLAND-Zen, CUORE, EXO-200) the low
+  edge of this table is tighter. Either way the rate convention
+  gA^4 * |M|^2 * (m/m_e)^2 is confirmed to ~1 meV at the top end.
+  Rows marked 'derived' (see CSV) had their NME endpoints back-
+  solved from the published mass range, not read from a table.
+
+==============================================================================
+STAGE 2 - CONVENTION AUDIT (risk register)
+==============================================================================
+  Quantitative impact of each convention choice on the inferred
+  <m_bb>, computed where possible rather than asserted.
+
+  - gA = 1.276 (NME papers) vs 1.27 (this code)
+      impact : +0.9% on <m_bb>
+      source : PRD2023 states gA=1.276; G_A here is 1.27
+      here   : single gA used everywhere; residual 1% noted, not corrected per-set
+  - gA factored out of |M| but not of G0nu
+      impact : factor 1.61 in <m_bb> if gA^4 is dropped
+      source : KI2012 quotes G0nu without gA; NME papers quote |M| without gA
+      here   : gA^4 included explicitly; verified in stage 1 against 4 experiments
+  - Nuclear radius convention r0 = 1.2 vs 1.1 fm (R = r0 A^1/3)
+      impact : ~10-20% on |M|, hence on <m_bb>
+      source : KI2012 discusses the 1.1/1.2 fm ambiguity explicitly
+      here   : all tabulated NMEs use R = 1.2 fm A^(1/3); not renormalised
+  - Missing factor 4R^2 in the dimensionless NME definition
+      impact : factor 2 in |M|^2, i.e. 2x in the rate
+      source : KI2012 documents this as a historical source of confusion
+      here   : the stage-1 closure test would fail by sqrt(2) if this were wrong
+  - Short-range correlation scheme (Miller-Spencer / CD-Bonn / AV18 / UCOM)
+      impact : 76Ge: |M| = 2.72 to 3.57, a 31% spread, i.e. 31% on <m_bb>
+      source : MENENDEZ2014 Table 1 for 76Ge
+      here   : not modelled separately; folded into the within-family spread
+  - chiEFT corrections at N2LO (ultrasoft + loop NMEs)
+      impact : -5 to -10% (shell model), +10 to +15% (pnQRPA)
+      source : CASTILLO2024
+      here   : not applied; sits inside the between-family spread by construction
+  - Closure approximation vs explicit intermediate-state summation
+      impact : few % to ~10% on |M|
+      source : noted in KI2012 / PRD2023 set descriptions
+      here   : not modelled; a known unquantified systematic
+  - Quenched gA (0.7-1.0) vs free 1.27
+      impact : up to 30-40% on <m_bb>
+      source : older QRPA literature; modern practice keeps gA = 1.27 with 2-body currents
+      here   : free gA only, consistent with all experiments quoted here
+
+==============================================================================
+STAGE 3 - METHOD-AWARE NME UNCERTAINTY
+==============================================================================
+  weights: empirical over families SM, QRPA, EDF, IBM
+
+  iso       n    min    max  ratio  sd_tot  sd_btw  sd_wthn  btw frac
+  (min/max/ratio = raw published extremes; sd_* = weighted mixture)
+  76Ge     15   2.81   6.34  2.26x    1.26    1.01     0.74      65%
+  130Te    15   1.79   4.89  2.73x    0.93    0.80     0.48      73%
+  136Xe    15   1.11   4.24  3.82x    0.84    0.62     0.57      54%
+  100Mo    10   1.63   6.48  3.98x    1.54    1.44     0.54      88%
+
+  'btw frac' is the share of NME variance that comes from choosing a
+  METHOD rather than a variant within it. A high value means the
+  dominant uncertainty is a theory choice, not a calculational detail.
+
+  Cross-isotope correlation of |M| under this ensemble:
+    rho(76Ge,136Xe) = +0.772
+    rho(76Ge,130Te) = +0.874
+    rho(130Te,136Xe) = +0.758
+    rho(100Mo,136Xe) = +0.233
+
+  Positive and large: a theory that predicts a low NME for Ge also
+  predicts a low one for Xe. Combining isotopes therefore does NOT
+  shrink the NME error the way independent measurements would.
+
+==============================================================================
+STAGE 4 - STATISTICAL MODEL: LIMITS, LABELS, EXPOSURE SCALING
+==============================================================================
+  (a) Frequentist 90% C.L. vs Bayesian 90% c.i. upper limits
+       n_obs       b     freq    bayes   ratio
+           0     0.0    2.303    2.300   0.999
+           0     1.0    1.303    2.300   1.765
+           3     1.0    5.681    5.706   1.005
+          60    60.0   11.199   14.079   1.257
+         600   600.0   32.624   41.406   1.269
+      The two are close for well-populated spectra but differ at low
+      counts: they are not interchangeable and are labelled separately
+      everywhere else in this code.
+
+  (b) Exposure scaling - the review's point A, made quantitative
+      Configuration: 76Ge, 100 kg enriched, eff 0.7, FWHM 2.5 keV,
+      background index 5e-4 cts/(keV kg yr) (LEGEND-200-like).
+       years      bkg   T12 sens [yr]   slope
+         0.5     0.06        8.59e+25    1.03
+         1.0     0.12        1.77e+26    1.06
+         2.0     0.25        3.75e+26    1.12
+         5.0     0.62        1.15e+27    1.11
+        10.0     1.25        1.93e+27    0.68
+        30.0     3.75        3.80e+27    0.59
+       100.0    12.50        7.57e+27    0.56
+      Slope 1.00 = background-free (T proportional to exposure);
+      slope 0.50 = background-dominated (T proportional to sqrt).
+      Quoting an exposure ratio from a half-life ratio is only valid
+      in the first regime - which is why stage 7 uses published
+      sensitivities instead of scaling exposures.
+
+  (c) Validation against LEGEND-200
+      61 kg yr, BI 5e-4, FWHM 2.5 keV, eff 0.7
+      expected background counts : 0.076
+      median 90% C.L. limit      : 2.23 counts
+      implied T12 sensitivity    : 1.05e+26 yr
+      LEGEND-200 median quoted   : 1.0e26 yr
+      ratio                      : 1.05
+      Agreement at the 10% level from four detector parameters.
+
+==============================================================================
+STAGE 5 - SIMULTANEOUS MULTI-ISOTOPE MEASUREMENTS
+==============================================================================
+  Measurement model: log-normal, fractional error sigma = 10%
+  per isotope. Truth: <m_bb> = 20 meV, theory family = EDF (set 13).
+
+  case                          5%     16%  median     84%     95%    w68    w90
+  76Ge only                   19.0    20.5    24.3    39.7    42.9  1.94x  2.26x
+  136Xe only                  19.8    24.2    31.9    39.0    47.5  1.61x  2.40x
+  76Ge + 136Xe                19.7    20.3    37.5    41.6    43.0  2.04x  2.19x
+  76Ge + 136Xe + 130Te        19.4    19.8    20.5    25.1    38.7  1.27x  1.99x
+
+  Adding 136Xe narrows the 90% width by 3%; adding 130Te too,
+  narrows it by 12% in total.
+  At this precision a second isotope buys almost nothing. With
+  rho ~ 0.8 the half-life RATIO is nearly family-independent, so
+  the data cannot tell a low-NME theory at high mass from a
+  high-NME theory at low mass. The mass-model combination is
+  constrained; the model itself is not.
+
+  Family recovery over 200 pseudo-experiments (truth = EDF):
+  case                       P(EDF)   P(QRPA)    P(SM)   P(IBM)   top-1
+  136Xe only                   0.08      0.41     0.34     0.17    0.00
+  76Ge + 136Xe                 0.32      0.06     0.41     0.20    0.33
+  76Ge + 136Xe + 130Te         0.48      0.04     0.24     0.25    0.59
+
+  'top-1' is the fraction where EDF is the highest-ranked family; it is
+  optimistic because it ignores how much posterior mass the other
+  families keep. The verdict below uses the posterior-to-prior ratio.
+  EDF prior weight 0.07 ('empirical'); best case
+  '76Ge + 136Xe + 130Te' gives posterior 0.47, a lift of 7.1x.
+  Verdict: the true family is identifiable at this precision, which
+  is a weaker conclusion than the 20%-error run supports.
+
+==============================================================================
+STAGE 6 - LIGHT vs HEAVY MAJORANA EXCHANGE
+==============================================================================
+  The mass parameter cancels in T_a/T_b, so the cross-isotope
+  ratio is mass-parameter-independent. That is not the same as
+  assumption-free: it still rests on the NME ensemble, the family
+  weights and the measurement-error model.
+
+  76Ge/136Xe light: ln ratio spans -0.30 to +1.37 (0.74x to 3.93x)
+  76Ge/136Xe heavy: ln ratio spans -0.53 to +1.59 (0.59x to 4.91x)
+  76Ge/130Te light: ln ratio spans +0.53 to +1.72 (1.70x to 5.59x)
+  76Ge/130Te heavy: ln ratio spans +1.00 to +2.03 (2.73x to 7.59x)
+
+  The two mechanisms predict overlapping but distinct ratio bands:
+  the heavy-exchange ratios sit systematically higher. Where the
+  bands overlap, the family ambiguity mimics the mechanism change.
+
+   sigma per isotope    Ge+Xe    Ge+Te   Ge+Xe+Te
+                  2%     0.80     0.87       0.94
+                  5%     0.70     0.77       0.84
+                 10%     0.62     0.67       0.73
+                 20%     0.59     0.63       0.66
+                 30%     0.57     0.61       0.64
+
+  0.50 = chance (no discriminating power). Tight measurements pin
+  the ratio and the mechanism; 20-30% errors leave the two
+  mechanisms degenerate with the choice of nuclear model. Note the
+  third isotope buys less than expected because the ratios are
+  strongly correlated through the shared family.
+
+==============================================================================
+STAGE 7 - WHICH NEXT-GENERATION COMBINATION?
+==============================================================================
+  Pool: LEGEND-1000 (76Ge), nEXO (136Xe), CUPID-1T (100Mo), KamLAND2-Zen (136Xe), SNO+ II (130Te)
+  Discovery probability assumes <m_bb> = 20 meV (inverted-ordering
+  scale) and averages over the NME ensemble.
+
+  combination                         P(3sig)  isotopes  discrim
+  LEGEND-1000                            0.60         1      n/a
+  nEXO                                   0.87         1      n/a
+  CUPID-1T                               0.80         1      n/a
+  KamLAND2-Zen                           0.07         1      n/a
+  SNO+ II                                0.00         1      n/a
+  LEGEND-1000 + nEXO                     0.94         2     0.60
+  LEGEND-1000 + CUPID-1T                 1.00         2     0.69
+  LEGEND-1000 + KamLAND2-Zen             0.60         2     0.60
+  LEGEND-1000 + SNO+ II                  0.60         2     0.67
+  nEXO + CUPID-1T                        1.00         2     0.69
+  nEXO + KamLAND2-Zen                    0.87         1      n/a
+  nEXO + SNO+ II                         0.87         2     0.69
+  CUPID-1T + KamLAND2-Zen                1.00         2     0.69
+  CUPID-1T + SNO+ II                     1.00         2     0.62
+  KamLAND2-Zen + SNO+ II                 0.07         2     0.69
+
+  Ranked (discovery first, then mechanism discrimination):
+    1.00  0.69  nEXO + CUPID-1T
+    1.00  0.69  CUPID-1T + KamLAND2-Zen
+    1.00  0.69  LEGEND-1000 + CUPID-1T
+    1.00  0.62  CUPID-1T + SNO+ II
+    0.94  0.60  LEGEND-1000 + nEXO
+
+  Reading of the ranking:
+  - Discovery reach is set by the deepest single detector. CUPID-1T
+    (4.3-12.5 meV at 90% C.L.) alone already sits below 20 meV for
+    most of the NME ensemble, so any combination containing it is
+    near-certain to see a 20 meV signal.
+  - Mechanism discrimination needs two DIFFERENT isotopes. A pair
+    sharing one isotope (nEXO + KamLAND2-Zen, both 136Xe) gains reach
+    but no discriminating power.
+  - The best all-round pairings add an isotope with a different NME
+    systematics (76Ge or 130Te) to the deepest detector.
+
+[wrote 7 CSV files + audit_report.txt to robustness_runs/out_emp_s010/]

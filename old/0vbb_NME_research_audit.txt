@@ -1,0 +1,100 @@
+This is a substantial starting point for a neutrinoless double-beta decay (0νββ) sensitivity and nuclear matrix element (NME) uncertainty audit.
+
+The most interesting part is not simply calculating neutrino mass limits. It is quantifying how uncertainty in nuclear physics affects our ability to discover whether neutrinos are Majorana particles.
+
+1. WHAT YOUR PROGRAM ESTABLISHES
+
+Your calculation connects four quantities:
+
+1 / T₁/₂⁰ν = G₀ν × gA⁴ × |M₀ν|² × (mββ / me)²
+
+- T₁/₂: neutrinoless double-beta decay half-life.
+- G₀ν: phase-space factor.
+- M₀ν: nuclear matrix element.
+- mββ: effective Majorana neutrino mass.
+
+Your results demonstrate that different nuclear models produce substantially different inferred neutrino masses.
+
+Isotope | NME variation | Half-life variation
+76Ge | 2.26× | 5.1×
+130Te | 2.73× | 7.5×
+136Xe | 3.82× | 14.6×
+100Mo | 3.98× | 15.8×
+
+This is an important nuclear-theory uncertainty problem.
+
+2. IMPORTANT CORRECTIONS BEFORE TRUSTING THE CONCLUSIONS
+
+I would investigate five issues.
+
+A. Exposure is not necessarily proportional to half-life sensitivity.
+
+Your report says that an experiment needs 4.5–65 times more exposure for 136Xe.
+
+That is only justified under particular assumptions.
+
+- Background-free: sensitivity approximately proportional to exposure.
+- Background-dominated: sensitivity approximately proportional to the square root of exposure.
+
+You need to model background index, efficiency, enrichment, energy resolution and detector mass before translating half-life ratios into exposure requirements.
+
+B. NME convention consistency
+
+Your NME table describes values at gA = 1.276, while the calculation uses gA = 1.27.
+
+This difference is small, but you should explicitly establish whether each published NME has gA factored out and whether the source uses the same radius and normalization convention.
+
+C. Collaboration-specific NME ranges
+
+Your convention check uses different NME endpoints from the common NME database.
+
+That is reasonable, but the audit should identify the actual nuclear models and conventions used by each collaboration rather than simply compare endpoint values.
+
+D. Statistical confidence levels
+
+A 90% Bayesian credible interval and a 90% frequentist confidence limit are not automatically interchangeable.
+
+Your projections need separate statistical labels.
+
+E. Experimental versus theoretical uncertainty
+
+Your current report treats NME spread as a range. It does not establish a probability distribution or correlated uncertainty across isotopes.
+
+That is an opportunity for a more sophisticated investigation.
+
+3. THE MOST INTERESTING RESEARCH OPPORTUNITY
+
+Proposed research project:
+
+0νββ-NME UNCERTAINTY & DISCOVERY AUDIT
+
+Investigate whether combining measurements across different isotopes can constrain nuclear matrix elements and reduce uncertainty in the inferred Majorana mass.
+
+Research stages:
+
+1. Reproduce published experimental limits.
+2. Audit every NME calculation and convention.
+3. Quantify correlations between nuclear models and isotopes.
+4. Build a statistical uncertainty model.
+5. Simulate simultaneous measurements in multiple isotopes.
+6. Test whether cross-isotope consistency can distinguish light-Majorana exchange from alternative mechanisms.
+7. Identify which next-generation experiment combinations offer the greatest discovery potential.
+
+4. ONE PARTICULARLY INTERESTING QUESTION
+
+Suppose two experiments observe a possible signal:
+
+- Experiment A: 76Ge
+- Experiment B: 136Xe
+
+If both signals originate from the same light-Majorana neutrino mechanism, their inferred mββ should be consistent after accounting for nuclear matrix elements and uncertainties.
+
+Can we use this relationship to constrain the NME itself?
+
+That is a much more interesting question than merely calculating another half-life limit.
+
+RECOMMENDATION
+
+Turn your existing Python program into a reproducible research audit, not just a sensitivity calculator. The first priority should be verifying every source and correcting the exposure-scaling assumptions before making new physics claims.
+
+The next version could be a complete research-grade Python project, with source-level verification, correlated NME uncertainties, Monte Carlo analysis and cross-isotope discovery simulations.

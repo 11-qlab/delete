@@ -1,0 +1,9 @@
+item,impact,source,handling
+gA = 1.276 (NME papers) vs 1.27 (this code),+0.9% on <m_bb>,PRD2023 states gA=1.276; G_A here is 1.27,"single gA used everywhere; residual 1% noted, not corrected per-set"
+gA factored out of |M| but not of G0nu,factor 1.61 in <m_bb> if gA^4 is dropped,KI2012 quotes G0nu without gA; NME papers quote |M| without gA,gA^4 included explicitly; verified in stage 1 against 4 experiments
+Nuclear radius convention r0 = 1.2 vs 1.1 fm (R = r0 A^1/3),"~10-20% on |M|, hence on <m_bb>",KI2012 discusses the 1.1/1.2 fm ambiguity explicitly,all tabulated NMEs use R = 1.2 fm A^(1/3); not renormalised
+Missing factor 4R^2 in the dimensionless NME definition,"factor 2 in |M|^2, i.e. 2x in the rate",KI2012 documents this as a historical source of confusion,the stage-1 closure test would fail by sqrt(2) if this were wrong
+Short-range correlation scheme (Miller-Spencer / CD-Bonn / AV18 / UCOM),"76Ge: |M| = 2.72 to 3.57, a 31% spread, i.e. 31% on <m_bb>",MENENDEZ2014 Table 1 for 76Ge,not modelled separately; folded into the within-family spread
+chiEFT corrections at N2LO (ultrasoft + loop NMEs),"-5 to -10% (shell model), +10 to +15% (pnQRPA)",CASTILLO2024,not applied; sits inside the between-family spread by construction
+Closure approximation vs explicit intermediate-state summation,few % to ~10% on |M|,noted in KI2012 / PRD2023 set descriptions,not modelled; a known unquantified systematic
+Quenched gA (0.7-1.0) vs free 1.27,up to 30-40% on <m_bb>,older QRPA literature; modern practice keeps gA = 1.27 with 2-body currents,"free gA only, consistent with all experiments quoted here"

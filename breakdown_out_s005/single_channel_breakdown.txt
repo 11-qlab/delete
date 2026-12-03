@@ -1,0 +1,30 @@
+====================================================================================
+1. CROSS-SET HYBRID (light=set 1, heavy=set 13, sigma=5%)
+====================================================================================
+  alpha=0.00 -> best_set= 1(SM  ) m_hat= 20.0meV red_chi2=  0.00 worst=76Ge(z=+0.00) [OK]
+  alpha=0.15 -> best_set= 1(SM  ) m_hat= 18.4meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  alpha=0.30 -> best_set= 1(SM  ) m_hat= 16.7meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  alpha=0.50 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  alpha=0.70 -> best_set= 1(SM  ) m_hat= 11.0meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  alpha=0.85 -> best_set= 1(SM  ) m_hat=  7.7meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  alpha=1.00 -> best_set= 5(SM  ) m_hat=  0.0meV red_chi2=  0.57 worst=136Xe(z=-0.77) [OK]
+
+====================================================================================
+2. ISOTOPE-SELECTIVE HEAVY ENHANCEMENT ON 76Ge (alpha=0.5, beta_Ge scan, sigma=5%)
+====================================================================================
+  beta_Ge=  1.0 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=130Te(z=+0.00) [OK]
+  beta_Ge=  2.0 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=76Ge(z=-0.00) [OK]
+  beta_Ge=  4.0 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=76Ge(z=-0.00) [OK]
+  beta_Ge=  8.0 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=76Ge(z=-0.00) [OK]
+  beta_Ge= 16.0 -> best_set= 1(SM  ) m_hat= 14.1meV red_chi2=  0.00 worst=76Ge(z=-0.00) [OK]
+
+====================================================================================
+3. SINGLE-ISOTOPE ANOMALY FACTOR ON 136Xe (gamma_Xe scan, sigma=5%)
+====================================================================================
+  gamma_Xe=0.25 -> best_set= 6(QRPA) m_hat= 19.3meV red_chi2=  4.58 worst=136Xe(z=-2.39) [BREAKDOWN]
+  gamma_Xe=0.50 -> best_set=10(QRPA) m_hat= 10.4meV red_chi2= 18.70 worst=130Te(z=-4.93) [BREAKDOWN]
+  gamma_Xe=0.80 -> best_set= 5(SM  ) m_hat= 20.0meV red_chi2=  6.02 worst=136Xe(z=+2.82) [BREAKDOWN]
+  gamma_Xe=1.00 -> best_set= 1(SM  ) m_hat= 20.0meV red_chi2=  0.00 worst=76Ge(z=+0.00) [OK]
+  gamma_Xe=1.25 -> best_set= 2(SM  ) m_hat= 19.4meV red_chi2=  5.90 worst=136Xe(z=-2.80) [BREAKDOWN]
+  gamma_Xe=2.00 -> best_set= 2(SM  ) m_hat= 21.0meV red_chi2= 61.64 worst=136Xe(z=-9.06) [BREAKDOWN]
+  gamma_Xe=4.00 -> best_set= 2(SM  ) m_hat= 23.6meV red_chi2=251.33 worst=136Xe(z=-18.30) [BREAKDOWN]
